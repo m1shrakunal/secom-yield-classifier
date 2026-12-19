@@ -4,7 +4,7 @@ A complete, leak-free machine learning capstone project built on the **UCI SECOM
 
 ## Live demo and instructions
 
-- **Live app:** `<PASTE RENDER URL HERE>` *(free Render instance may sleep after ~15 minutes idle)*
+- **Live app:** [https://secom-yield-checker.onrender.com](https://secom-yield-checker.onrender.com) *(free Render instance may sleep after ~15 minutes idle)*
 - **User guide & sample files:** See [INSTRUCTIONS.md](INSTRUCTIONS.md) for how to use the web app, which files in `sample_files/` to upload, expected results, limits, and troubleshooting.
 
 ## Problem Statement
