@@ -4,7 +4,7 @@
 
 This app is a simple demo screening aid for the SECOM semiconductor chip Pass/Fail model. It reads inline sensor measurements for a chip (or a batch of chips in a CSV file) and flags which ones deserve a second look as **Likely FAIL** or **Likely PASS**—it is **not** a final pass/fail verdict.
 
-Live app: <PASTE RENDER URL HERE>
+Live app: https://secom-yield-checker.onrender.com
 
 ## 2. How to use it
 
