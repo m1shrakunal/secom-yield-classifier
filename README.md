@@ -2,6 +2,11 @@
 
 A complete, leak-free machine learning capstone project built on the **UCI SECOM** semiconductor manufacturing sensor dataset. It explores high-dimensional noisy sensor signals under severe class imbalance (`93.36%` Pass vs `6.64%` Fail), answers whether all `590` sensor features are needed, and produces a serialized end-to-end prediction pipeline.
 
+## Live demo and instructions
+
+- **Live app:** `<PASTE RENDER URL HERE>` *(free Render instance may sleep after ~15 minutes idle)*
+- **User guide & sample files:** See [INSTRUCTIONS.md](INSTRUCTIONS.md) for how to use the web app, which files in `sample_files/` to upload, expected results, limits, and troubleshooting.
+
 ## Problem Statement
 
 Modern semiconductor fabs monitor hundreds of inline sensors per production entity, but many signals are missing, constant, redundant, or noisy. The objectives are to:
@@ -23,9 +28,19 @@ Modern semiconductor fabs monitor hundreds of inline sensors per production enti
 ```text
 Sensor dataset/
 ├── Capstone2_Semiconductor.ipynb   # Main report notebook (Sections 0–7, all outputs saved)
+├── app.py                          # Lightweight Flask web app for single-chip & batch CSV screening
+├── test_app.py                     # pytest checks for /api/predict (metrics, bad cols, row limit)
+├── render.yaml                     # Render Blueprint config (free Python web service)
+├── INSTRUCTIONS.md                 # Plain-English guide for using the live/local app
+├── sample_files/                   # Four small CSVs for trying batch uploads
+├── templates/
+│   └── index.html                  # Single-page UI (no JS framework, no CDN, light/dark + mobile)
+├── data/
+│   └── test_chips.csv              # 314 held-out test chips (chip_id, true_label, 40 selected sensors)
 ├── models/
 │   └── best_model.pkl              # Final saved imblearn pipeline (SVM, Variant D: RF Top-40)
-├── requirements.txt                # Pinned Python dependencies
+├── requirements.txt                # Pinned notebook & training dependencies
+├── requirements-app.txt            # Minimal pinned dependencies for the Flask app
 ├── README.md                       # Project documentation and summary of results
 ├── secom.data                      # Raw sensor signals (read-only)
 ├── secom_labels.data               # Raw labels and timestamps (read-only)
@@ -62,6 +77,24 @@ Requires Python 3.11 or newer (the notebook was executed on Python 3.13).
    preds = model.predict(raw_df[cols])                      # raw_df: new chips' sensor data with these columns
    ```
    Missing values (`NaN`) are filled by the pipeline's median imputer, and SMOTE is applied only during training, not at prediction time.
+
+## Run the app
+
+A minimal single-page Flask web app wraps `models/best_model.pkl` for interactive chip screening, live threshold tuning, and batch CSV uploads:
+
+```bash
+pip install -r requirements-app.txt
+python app.py
+```
+
+Then open `http://127.0.0.1:5000` in your browser. This app is a demo of a screening aid, with `11/21` fails caught and `61` false alarms on the `314` held-out test chips. It lets you inspect held-out test chips (random / real fail / real pass), upload `F0..F589` CSVs or headerless 590-column `secom.data`-style files (up to `5,000` rows / `16 MB`), adjust the alert threshold (`-1` to `1`, default `0`), and download predictions as CSV.
+
+*Dev tests (optional):* `pytest` is not in `requirements-app.txt`. To run the API test suite:
+
+```bash
+pip install pytest
+pytest test_app.py
+```
 
 ## Summary of Results (Untouched Test Set: 293 Pass, 21 Fail)
 
