@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SECOM Yield Checker</title>
+<style>
+  :root {
+    --bg: #f5f7fa; --card: #ffffff; --ink: #1c2530; --muted: #667085; --line: #e3e8ef;
+    --accent: #2f6fed; --accent-soft: #e8f0ff;
+    --pass: #138a4b; --pass-soft: #e5f6ec; --fail: #d13b3b; --fail-soft: #fdeaea;
+    --track: #e9edf3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12171e; --card: #1a212b; --ink: #e8edf3; --muted: #93a0b2; --line: #2a3340;
+      --accent: #6b9bff; --accent-soft: #1f2d4a;
+      --pass: #4cc388; --pass-soft: #153325; --fail: #ff7b7b; --fail-soft: #3a1c1f;
+      --track: #263040;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 28px 16px 56px; }
+  header h1 { margin: 0 0 4px; font-size: 1.7rem; letter-spacing: -0.01em; }
+  header p { margin: 0; color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+          padding: 20px; margin-top: 18px; }
+  .card h2 { margin: 0 0 4px; font-size: 1.1rem; }
+  .card .sub { margin: 0 0 14px; color: var(--muted); font-size: .92rem; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  button, .btn { font: inherit; font-weight: 600; font-size: .92rem; padding: 9px 14px; border-radius: 9px;
+                 border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer;
+                 text-decoration: none; display: inline-block; }
+  button:hover, .btn:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button:focus-visible, .btn:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* threshold bar */
+  .thr { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-size: .92rem; color: var(--muted); }
+  .thr input[type=range] { width: 220px; accent-color: var(--accent); }
+  .thr b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  /* single chip result */
+  #chipResult { margin-top: 16px; }
+  .verdict { display: inline-block; padding: 6px 14px; border-radius: 999px; font-weight: 700; }
+  .verdict.pass { background: var(--pass-soft); color: var(--pass); }
+  .verdict.fail { background: var(--fail-soft); color: var(--fail); }
+  .meta { color: var(--muted); font-size: .92rem; margin-left: 10px; }
+  .meter { position: relative; height: 10px; background: var(--track); border-radius: 999px; margin: 18px 0 6px; }
+  .meter .zone { position: absolute; top: 0; bottom: 0; right: 0; background: var(--fail-soft); border-radius: 0 999px 999px 0; }
+  .meter .tick { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--muted); }
+  .meter .dot { position: absolute; top: 50%; width: 18px; height: 18px; border-radius: 50%;
+                transform: translate(-50%, -50%); border: 3px solid var(--card); background: var(--accent); }
+  .meter-labels { display: flex; justify-content: space-between; font-size: .78rem; color: var(--muted); }
+  .reveal { margin-top: 14px; padding: 10px 12px; border-radius: 9px; background: var(--accent-soft); font-size: .92rem; }
+  h3 { font-size: .95rem; margin: 18px 0 8px; }
+  .bars { display: grid; gap: 6px; }
+  .bar { display: grid; grid-template-columns: 56px 1fr 52px; gap: 10px; align-items: center; font-size: .88rem; }
+  .bar .track { height: 8px; background: var(--track); border-radius: 999px; position: relative; }
+  .bar .fill { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: var(--accent); }
+  .bar span:last-child { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .hint { color: var(--muted); font-size: .85rem; margin-top: 6px; }
+
+  /* batch */
+  .drop { border: 2px dashed var(--line); border-radius: 12px; padding: 22px; text-align: center; color: var(--muted); }
+  .drop.over { border-color: var(--accent); background: var(--accent-soft); }
+  .summary { display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0 10px; }
+  .stat { flex: 1 1 130px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .stat b { display: block; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--muted); font-size: .82rem; }
+  .tablewrap { max-height: 360px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { position: sticky; top: 0; background: var(--card); color: var(--muted); font-weight: 600; }
+  td.num { font-variant-numeric: tabular-nums; }
+  .tag { padding: 2px 9px; border-radius: 999px; font-weight: 600; font-size: .8rem; }
+  .tag.pass { background: var(--pass-soft); color: var(--pass); }
+  .tag.fail { background: var(--fail-soft); color: var(--fail); }
+  .err { color: var(--fail); margin-top: 10px; }
+  .warn { color: var(--muted); font-size: .88rem; margin-top: 8px; }
+
+  /* honesty card */
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 12px; }
+  .metrics div { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .metrics b { font-size: 1.25rem; display: block; }
+  .metrics span { color: var(--muted); font-size: .82rem; }
+  footer { margin-top: 26px; color: var(--muted); font-size: .85rem; text-align: center; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>SECOM Yield Checker</h1>
+    <p>Screens semiconductor chips as likely <b>Pass</b> or <b>Fail</b> from {{ n_sensors }} inline sensor readings.</p>
+  </header>
+
+  <div class="card">
+    <div class="thr">
+      <label for="thr">Alert threshold</label>
+      <input id="thr" type="range" min="-1" max="1" step="0.05" value="0">
+      <span><b id="thrVal">0.00</b> &nbsp;(0 = the model's default. Lower catches more fails, but raises more false alarms.)</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>1 · Try a chip</h2>
+    <p class="sub">Picks a real chip from the {{ n_chips }} the model never saw during training.</p>
+    <div class="row">
+      <button class="primary" data-kind="any">Random chip</button>
+      <button data-kind="fail">A chip that really failed</button>
+      <button data-kind="pass">A chip that really passed</button>
+    </div>
+    <div id="chipResult" class="hidden"></div>
+  </div>
+
+  <div class="card">
+    <h2>2 · Check a batch (CSV)</h2>
+    <p class="sub">Upload a CSV with columns named <code>F0, F1, …</code> (as in secom.data). Only the {{ n_sensors }} sensors the model uses are needed; missing values are filled with typical values.</p>
+    <p class="hint" style="margin:-6px 0 12px">The accuracy figures above apply only to the 314 held-out test chips. If you upload the full secom.data file, it also contains chips the model was trained on, so results will look better than they really are.</p>
+    <div id="drop" class="drop">
+      <p style="margin:0 0 10px">Drag a CSV here, or</p>
+      <div class="row" style="justify-content:center">
+        <button class="primary" id="pick">Choose file</button>
+        <a class="btn" href="/sample.csv">Download a sample file</a>
+      </div>
+      <input id="file" type="file" accept=".csv,.txt,.data" class="hidden">
+    </div>
+    <div id="batchMsg"></div>
+    <div id="batchOut" class="hidden">
+      <div class="summary" id="summary"></div>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Row</th><th>Verdict</th><th>Score</th><th>Most unusual sensors</th><th id="actH">Actual</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table></div>
+      <div class="row" style="margin-top:12px"><button id="dl">Download results (CSV)</button>
+        <label class="hint"><input type="checkbox" id="onlyFail"> show only flagged rows</label></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>How far can you trust it?</h2>
+    <p class="sub">Measured on the 314 held-out chips (21 real fails). Only 6.6% of chips fail, so this is a hard problem.</p>
+    <div class="metrics">
+      <div><b>52%</b><span>of real fails caught (11 of 21)</span></div>
+      <div><b>15%</b><span>of flagged chips are real fails</span></div>
+      <div><b>0.74</b><span>ROC-AUC</span></div>
+      <div><b>77%</b><span>overall accuracy</span></div>
+    </div>
+    <p class="hint" style="margin:0">Treat it as a screening aid that tells you which chips deserve a second look, not as a final verdict. On the 314 held-out test chips, the model flagged 72 chips; 11 were real fails and 61 were false alarms.</p>
+  </div>
+
+  <footer>Model: SVM (RBF) on 40 Random-Forest-selected sensors · UCI SECOM dataset · Capstone project</footer>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const LO = -2.5, HI = 2.0;                      // meter range for the decision score
+let thr = 0, chip = null, batch = null;
+
+const pct = s => Math.max(0, Math.min(100, (s - LO) / (HI - LO) * 100));
+const isFail = s => s > thr;
+const tag = f => `<span class="tag ${f ? 'fail' : 'pass'}">${f ? 'Fail' : 'Pass'}</span>`;
+
+/* ---------- threshold ---------- */
+$('#thr').addEventListener('input', e => {
+  thr = parseFloat(e.target.value);
+  $('#thrVal').textContent = thr.toFixed(2);
+  if (chip) renderChip();
+  if (batch) renderBatch();
+});
+
+/* ---------- single chip ---------- */
+document.querySelectorAll('button[data-kind]').forEach(b => b.addEventListener('click', async () => {
+  chip = await (await fetch('/api/chip?kind=' + b.dataset.kind)).json();
+  renderChip();
+}));
+
+function bars(list) {
+  const max = Math.max(3, ...list.map(u => Math.abs(u.z)));
+  return list.map(u => {
+    const w = Math.abs(u.z) / max * 50;
+    const left = u.z >= 0 ? 50 : 50 - w;
+    return `<div class="bar"><span>${u.sensor}</span>
+      <div class="track"><div class="fill" style="left:${left}%;width:${w}%"></div></div>
+      <span>${u.z > 0 ? '+' : ''}${u.z}</span></div>`;
+  }).join('');
+}
+
+function renderChip() {
+  const f = isFail(chip.score), real = chip.actual === 1;
+  let note;
+  if (f && real) note = 'Caught: the model flagged a chip that really failed.';
+  else if (f && !real) note = 'False alarm: flagged, but this chip actually passed.';
+  else if (!f && real) note = 'Missed: this chip really failed but was not flagged.';
+  else note = 'Correct: not flagged, and it really passed.';
+  const el = $('#chipResult');
+  el.classList.remove('hidden');
+  el.innerHTML = `
+    <span class="verdict ${f ? 'fail' : 'pass'}">${f ? 'Likely FAIL' : 'Likely PASS'}</span>
+    <span class="meta">chip #${chip.chip_id} · score ${chip.score}</span>
+    <div class="meter"><div class="zone" style="width:${100 - pct(thr)}%"></div>
+      <div class="tick" style="left:${pct(thr)}%"></div>
+      <div class="dot" style="left:${pct(chip.score)}%"></div></div>
+    <div class="meter-labels"><span>looks like Pass</span><span>looks like Fail</span></div>
+    <h3>Most unusual sensor readings</h3>
+    <div class="bars">${bars(chip.unusual)}</div>
+    <p class="hint">Bars show how many standard deviations a reading is from normal. Unusual does not always mean the cause of a fail.</p>
+    <div class="reveal"><b>Actual result: ${real ? 'Fail' : 'Pass'}.</b> ${note}</div>`;
+}
+
+/* ---------- batch ---------- */
+const drop = $('#drop'), fileIn = $('#file');
+$('#pick').addEventListener('click', () => fileIn.click());
+fileIn.addEventListener('change', () => fileIn.files[0] && upload(fileIn.files[0]));
+['dragover', 'dragenter'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => e.dataTransfer.files[0] && upload(e.dataTransfer.files[0]));
+$('#onlyFail').addEventListener('change', () => batch && renderBatch());
+
+async function upload(file) {
+  $('#batchMsg').innerHTML = '<p class="hint">Scoring…</p>';
+  const fd = new FormData(); fd.append('file', file);
+  let res, data;
+  try {
+    res = await fetch('/api/predict', { method: 'POST', body: fd });
+    data = await res.json();
+  } catch (err) {
+    $('#batchOut').classList.add('hidden'); batch = null;
+    $('#batchMsg').innerHTML = '<p class="err">Upload failed. Check that the file is under 16 MB and try again.</p>';
+    return;
+  }
+  if (!res.ok) { $('#batchOut').classList.add('hidden'); batch = null;
+    $('#batchMsg').innerHTML = `<p class="err"></p>`; $('#batchMsg .err').textContent = data.error; return; }
+  batch = data;
+  $('#batchMsg').innerHTML = data.missing
+    ? `<p class="warn">${data.missing} of ${data.total_sensors} sensors were not in the file; typical values were used for them.</p>` : '';
+  renderBatch();
+}
+
+function renderBatch() {
+  const rows = batch.rows, flagged = rows.filter(r => isFail(r.score));
+  const hasActual = rows.some(r => r.actual !== null);
+  let extra = '';
+  if (hasActual) {
+    const real = rows.filter(r => r.actual === 1), caught = real.filter(r => isFail(r.score));
+    extra = `<div class="stat"><b>${caught.length} / ${real.length}</b><span>real fails caught</span></div>`;
+  }
+  $('#summary').innerHTML =
+    `<div class="stat"><b>${rows.length}</b><span>chips scored</span></div>
+     <div class="stat"><b>${flagged.length}</b><span>flagged as Fail (${(flagged.length / rows.length * 100).toFixed(1)}%)</span></div>${extra}`;
+  $('#actH').style.display = hasActual ? '' : 'none';
+  const show = $('#onlyFail').checked ? flagged : rows;
+  $('#tbody').innerHTML = show.map(r => `<tr>
+      <td class="num">${r.row}</td><td>${tag(isFail(r.score))}</td><td class="num">${r.score}</td>
+      <td>${r.unusual.map(u => u.sensor + ' (' + (u.z > 0 ? '+' : '') + u.z + ')').join(', ')}</td>
+      ${hasActual ? `<td>${r.actual === null ? '' : tag(r.actual === 1)}</td>` : ''}</tr>`).join('');
+  $('#batchOut').classList.remove('hidden');
+}
+
+$('#dl').addEventListener('click', () => {
+  const hasActual = batch.rows.some(r => r.actual !== null);
+  const head = hasActual ? 'row,verdict,score,unusual_sensors,actual\n' : 'row,verdict,score,unusual_sensors\n';
+  const body = batch.rows.map(r => {
+    const base = `${r.row},${isFail(r.score) ? 'Fail' : 'Pass'},${r.score},"${r.unusual.map(u => u.sensor).join(' ')}"`;
+    return hasActual ? `${base},${r.actual === null ? '' : (r.actual === 1 ? 'Fail' : 'Pass')}` : base;
+  }).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([head + body], { type: 'text/csv' }));
+  a.download = 'secom_predictions.csv'; a.click();
+});
+</script>
+</body>
+</html>
