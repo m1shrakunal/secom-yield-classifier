@@ -126,6 +126,28 @@ All preprocessing (`SimpleImputer`, `StandardScaler`, feature reduction/PCA, and
 
 ### Complete Untouched Test Set Results (`293` Pass, `21` Fail)
 
+| Model | Variant | Feats | CV F1 | Test F1 | Recall | Prec | ROC-AUC | Gap |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **SVM** *(Selected)* | **D: RF Top-40** | **40** | **0.2022** | **0.2366** | **0.5238** | **0.1528** | **0.7390** | **−0.0045** |
+| LogReg | D: RF Top-40 | 40 | 0.1915 | 0.2062 | 0.4762 | 0.1316 | 0.7344 | −0.0014 |
+| RF | A: All 442 | 442 | 0.2233 | 0.1622 | 0.1429 | 0.1875 | 0.7146 | +0.0692 |
+| SVM | A: All 442 | 442 | 0.1783 | 0.1600 | 0.1905 | 0.1379 | 0.5950 | +0.0643 |
+| LogReg | A: All 442 | 442 | 0.2096 | 0.1538 | 0.2857 | 0.1053 | 0.6451 | +0.1248 |
+| RF | D: RF Top-40 | 40 | 0.2088 | 0.1429 | 0.0952 | 0.2857 | 0.7231 | +0.0716 |
+| LogReg | B: Corr≤0.95 | 265 | 0.2159 | 0.1429 | 0.2381 | 0.1020 | 0.6553 | +0.0586 |
+| GaussianNB | A: All 442 | 442 | 0.1165 | 0.1333 | 0.8571 | 0.0723 | 0.5488 | −0.0201 |
+| SVM | B: Corr≤0.95 | 265 | 0.2004 | 0.1235 | 0.2381 | 0.0833 | 0.6293 | +0.0657 |
+| LogReg | C: PCA 95% | 158 | 0.1865 | 0.1091 | 0.2857 | 0.0674 | 0.5547 | +0.0631 |
+| SVM | C: PCA 95% | 158 | 0.1701 | 0.0800 | 0.0952 | 0.0690 | 0.5493 | +0.0922 |
+| XGBoost | A: All 442 | 442 | 0.1849 | 0.0690 | 0.0476 | 0.1250 | 0.6566 | +0.0612 |
+
+<sub><i>`Gap` = `Train Acc − Test Acc`. Expand below for full 12-column audit including `Train Acc`, `Test Acc`, and `PR-AUC`.</i></sub>
+
+<details>
+<summary><b>📋 Full 12-Column Raw Audit Table (incl. Train Acc, Test Acc &amp; PR-AUC)</b></summary>
+
+<br/>
+
 | Model | Variant | Features | CV F1 (fail) | Train Acc | Test Acc | Gap (Tr−Te) | Precision (fail) | Recall (fail) | F1 (fail) | ROC-AUC | PR-AUC |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | **SVM** *(Selected)* | **D: RF Top-40** | **40** | **0.2022** | **0.7694** | **0.7739** | **−0.0045** | **0.1528** | **0.5238** | **0.2366** | **0.7390** | **0.1522** |
@@ -140,6 +162,8 @@ All preprocessing (`SimpleImputer`, `StandardScaler`, feature reduction/PCA, and
 | Logistic Regression | C: PCA 95% | 158 | 0.1865 | 0.7510 | 0.6879 | +0.0631 | 0.0674 | 0.2857 | 0.1091 | 0.5547 | 0.1014 |
 | SVM | C: PCA 95% | 158 | 0.1701 | 0.9457 | 0.8535 | +0.0922 | 0.0690 | 0.0952 | 0.0800 | 0.5493 | 0.1014 |
 | XGBoost | A: All 442 | 442 | 0.1849 | 0.9753 | 0.9140 | +0.0612 | 0.1250 | 0.0476 | 0.0690 | 0.6566 | 0.1172 |
+
+</details>
 
 ---
 
