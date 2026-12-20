@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 392" width="1200" height="392" role="img" aria-label="Repeated CV Stability and SMOTE Ablation">
+  <title>Repeated CV Stability and SMOTE Ablation</title>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060c18"/>
+      <stop offset="55%" stop-color="#0b1528"/>
+      <stop offset="100%" stop-color="#0f1b33"/>
+    </linearGradient>
+    <linearGradient id="gCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0891b2"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="gEmerald" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="gAmber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <linearGradient id="gRose" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#fb7185"/>
+    </linearGradient>
+    <linearGradient id="gIndigo" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="gTitle" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="55%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <radialGradient id="glowCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowEmerald" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRose" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="waferGrad" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#164e63" stop-opacity="0.9"/>
+      <stop offset="65%" stop-color="#0f2942" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#091526" stop-opacity="1"/>
+    </radialGradient>
+    <clipPath id="cardClip">
+      <rect x="0.75" y="0.75" width="1198.5" height="390.5" rx="18"/>
+    </clipPath>
+    
+  </defs>
+  <g clip-path="url(#cardClip)">
+    <rect x="0" y="0" width="1200" height="392" fill="url(#bgGrad)"/>
+    
+    <circle cx="260" cy="60" r="200" fill="url(#glowCyan)"/>
+    <circle cx="1010" cy="300" r="210" fill="url(#glowEmerald)"/>
+
+    <text x="40" y="42" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="800" fill="#f8fafc">Statistical Stability &amp; SMOTE Ablation Proof</text>
+    <text x="40" y="62" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#94a3b8">Repeated 5×3 CV honest variance check (left) + why SMOTE inside the pipeline rescued SVM-D from F1 = 0 (right)</text>
+
+    <!-- Left Card -->
+    <rect x="34" y="80" width="598" height="292" rx="14" fill="#0c172a" fill-opacity="0.78" stroke="#223552" stroke-width="1.2"/>
+    <text x="52" y="103" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="700" letter-spacing="0.9" fill="#cbd5e1">5×3 REPEATED STRATIFIED CV F1 (X_train ONLY)</text>
+    <text x="52" y="118" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.0" fill="#64748b">Dot = mean · bar = ±1 std · whiskers = min–max across 15 folds</text>
+    <line x1="212" y1="126" x2="212" y2="334" stroke="#1b2a44" stroke-width="1" stroke-dasharray="3 3"/><text x="212" y="348" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.5" fill="#64748b">0.00</text><line x1="294" y1="126" x2="294" y2="334" stroke="#1b2a44" stroke-width="1" stroke-dasharray="3 3"/><text x="294" y="348" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.5" fill="#64748b">0.10</text><line x1="376" y1="126" x2="376" y2="334" stroke="#1b2a44" stroke-width="1" stroke-dasharray="3 3"/><text x="376" y="348" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.5" fill="#64748b">0.20</text><line x1="457" y1="126" x2="457" y2="334" stroke="#1b2a44" stroke-width="1" stroke-dasharray="3 3"/><text x="457" y="348" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.5" fill="#64748b">0.30</text><line x1="540" y1="126" x2="540" y2="334" stroke="#1b2a44" stroke-width="1" stroke-dasharray="3 3"/><text x="540" y="348" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.5" fill="#64748b">0.40</text>
+    <text x="202" y="144" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="600" fill="#cbd5e1">LogReg (B: Corr≤0.95)</text><line x1="291" y1="140" x2="472" y2="140" stroke="#64748b" stroke-width="1.5"/><line x1="291" y1="136" x2="291" y2="144" stroke="#94a3b8" stroke-width="1.5"/><line x1="472" y1="136" x2="472" y2="144" stroke="#94a3b8" stroke-width="1.5"/><rect x="332" y="135" width="88" height="10" rx="5" fill="#818cf8" fill-opacity="0.45" stroke="#818cf8" stroke-width="1"/><circle cx="376" cy="140" r="4.8" fill="#f8fafc" stroke="#818cf8" stroke-width="2"/><text x="610" y="144" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.0" font-weight="700" fill="#cbd5e1">0.200 ± 0.054</text><text x="202" y="176" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="600" fill="#cbd5e1">LogReg (A: All 442)</text><line x1="292" y1="172" x2="457" y2="172" stroke="#64748b" stroke-width="1.5"/><line x1="292" y1="168" x2="292" y2="176" stroke="#94a3b8" stroke-width="1.5"/><line x1="457" y1="168" x2="457" y2="176" stroke="#94a3b8" stroke-width="1.5"/><rect x="333" y="167" width="85" height="10" rx="5" fill="#818cf8" fill-opacity="0.45" stroke="#818cf8" stroke-width="1"/><circle cx="376" cy="172" r="4.8" fill="#f8fafc" stroke="#818cf8" stroke-width="2"/><text x="610" y="176" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.0" font-weight="700" fill="#cbd5e1">0.200 ± 0.052</text><rect x="46" y="191" width="574" height="26" rx="6" fill="#0c2838" stroke="#22d3ee" stroke-opacity="0.65" stroke-width="1"/><text x="202" y="208" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="800" fill="#22d3ee">SVM (D: RF Top-40) ★</text><line x1="308" y1="204" x2="461" y2="204" stroke="#64748b" stroke-width="1.5"/><line x1="308" y1="200" x2="308" y2="208" stroke="#94a3b8" stroke-width="1.5"/><line x1="461" y1="200" x2="461" y2="208" stroke="#94a3b8" stroke-width="1.5"/><rect x="337" y="199" width="66" height="10" rx="5" fill="#22d3ee" fill-opacity="0.45" stroke="#22d3ee" stroke-width="1"/><circle cx="370" cy="204" r="4.8" fill="#f8fafc" stroke="#22d3ee" stroke-width="2"/><text x="610" y="208" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.0" font-weight="700" fill="#22d3ee">0.193 ± 0.040</text><text x="202" y="240" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="600" fill="#cbd5e1">LogReg (D: RF Top-40)</text><line x1="302" y1="236" x2="419" y2="236" stroke="#64748b" stroke-width="1.5"/><line x1="302" y1="232" x2="302" y2="240" stroke="#94a3b8" stroke-width="1.5"/><line x1="419" y1="232" x2="419" y2="240" stroke="#94a3b8" stroke-width="1.5"/><rect x="330" y="231" width="56" height="10" rx="5" fill="#818cf8" fill-opacity="0.45" stroke="#818cf8" stroke-width="1"/><circle cx="358" cy="236" r="4.8" fill="#f8fafc" stroke="#818cf8" stroke-width="2"/><text x="610" y="240" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.0" font-weight="700" fill="#cbd5e1">0.178 ± 0.034</text><text x="202" y="272" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="600" fill="#cbd5e1">SVM (A: All 442)</text><line x1="212" y1="268" x2="506" y2="268" stroke="#64748b" stroke-width="1.5"/><line x1="212" y1="264" x2="212" y2="272" stroke="#94a3b8" stroke-width="1.5"/><line x1="506" y1="264" x2="506" y2="272" stroke="#94a3b8" stroke-width="1.5"/><rect x="283" y="263" width="129" height="10" rx="5" fill="#818cf8" fill-opacity="0.45" stroke="#818cf8" stroke-width="1"/><circle cx="347" cy="268" r="4.8" fill="#f8fafc" stroke="#818cf8" stroke-width="2"/><text x="610" y="272" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.0" font-weight="700" fill="#cbd5e1">0.166 ± 0.079</text><text x="202" y="304" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="600" fill="#cbd5e1">RF (D: RF Top-40)</text><line x1="212" y1="300" x2="460" y2="300" stroke="#64748b" stroke-width="1.5"/><line x1="212" y1="296" x2="212" y2="304" stroke="#94a3b8" stroke-width="1.5"/><line x1="460" y1="296" x2="460" y2="304" stroke="#94a3b8" stroke-width="1.5"/><rect x="263" y="295" width="157" height="10" rx="5" fill="#818cf8" fill-opacity="0.45" stroke="#818cf8" stroke-width="1"/><circle cx="342" cy="300" r="4.8" fill="#f8fafc" stroke="#818cf8" stroke-width="2"/><text x="610" y="304" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.0" font-weight="700" fill="#cbd5e1">0.159 ± 0.096</text>
+    <text x="52" y="364" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.9" fill="#fbbf24">Spread #1→#6 (0.042) ≤ fold std (0.034–0.096): top candidates are within noise.</text>
+
+    <!-- Right Card -->
+    <rect x="652" y="80" width="514" height="292" rx="14" fill="#0c172a" fill-opacity="0.78" stroke="#223552" stroke-width="1.2"/>
+    <text x="670" y="103" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="700" letter-spacing="0.9" fill="#cbd5e1">SMOTE ABLATION  &#xB7;  SVM (D: RF TOP-40)</text>
+    <rect x="670" y="113" width="12" height="8" rx="3" fill="#f43f5e"/>
+    <text x="687" y="121" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.0" fill="#fda4af">Without SMOTE (total collapse)</text>
+    <rect x="874" y="113" width="12" height="8" rx="3" fill="#34d399"/>
+    <text x="891" y="121" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.0" fill="#6ee7b7">With SMOTE inside CV pipeline</text>
+    <text x="748" y="161" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#e2e8f0">Accuracy*</text><rect x="758" y="144" width="300" height="12" rx="6" fill="#162238"/><rect x="758" y="144" width="279" height="12" rx="6" fill="#64748b" opacity="0.82"/><text x="1070" y="154" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.2" fill="#fda4af">93.3%</text><rect x="758" y="159" width="300" height="12" rx="6" fill="#162238"/><rect x="758" y="159" width="232" height="12" rx="6" fill="#fbbf24"/><text x="1070" y="169" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.4" font-weight="700" fill="#fbbf24">77.4%</text><text x="748" y="201" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#e2e8f0">Precision</text><rect x="758" y="184" width="300" height="12" rx="6" fill="#162238"/><rect x="758" y="184" width="4" height="12" rx="6" fill="#f43f5e" opacity="0.82"/><text x="1070" y="194" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.2" fill="#fda4af">0.0%</text><rect x="758" y="199" width="300" height="12" rx="6" fill="#162238"/><rect x="758" y="199" width="45" height="12" rx="6" fill="url(#gEmerald)"/><text x="1070" y="209" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.4" font-weight="700" fill="#34d399">15.3%</text><text x="748" y="241" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#e2e8f0">Recall</text><rect x="758" y="224" width="300" height="12" rx="6" fill="#162238"/><rect x="758" y="224" width="4" height="12" rx="6" fill="#f43f5e" opacity="0.82"/><text x="1070" y="234" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.2" fill="#fda4af">0.0%</text><rect x="758" y="239" width="300" height="12" rx="6" fill="#162238"/><rect x="758" y="239" width="157" height="12" rx="6" fill="url(#gEmerald)"/><text x="1070" y="249" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.4" font-weight="700" fill="#34d399">52.4%</text><text x="748" y="281" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#e2e8f0">F1 (fail)</text><rect x="758" y="264" width="300" height="12" rx="6" fill="#162238"/><rect x="758" y="264" width="4" height="12" rx="6" fill="#f43f5e" opacity="0.82"/><text x="1070" y="274" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.2" fill="#fda4af">0.000</text><rect x="758" y="279" width="300" height="12" rx="6" fill="#162238"/><rect x="758" y="279" width="70" height="12" rx="6" fill="url(#gEmerald)"/><text x="1070" y="289" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.4" font-weight="700" fill="#34d399">0.237</text><text x="748" y="321" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#e2e8f0">ROC-AUC</text><rect x="758" y="304" width="300" height="12" rx="6" fill="#162238"/><rect x="758" y="304" width="210" height="12" rx="6" fill="#f43f5e" opacity="0.82"/><text x="1070" y="314" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.2" fill="#fda4af">0.703</text><rect x="758" y="319" width="300" height="12" rx="6" fill="#162238"/><rect x="758" y="319" width="221" height="12" rx="6" fill="url(#gEmerald)"/><text x="1070" y="329" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.4" font-weight="700" fill="#34d399">0.739</text>
+    <text x="670" y="364" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.9" fill="#94a3b8">*Without SMOTE, 93.3% accuracy comes from predicting Pass on every single chip (0 fails caught).</text>
+    
+  </g>
+  <rect x="0.75" y="0.75" width="1198.5" height="390.5" rx="18" fill="none" stroke="#223552" stroke-width="1.5"/>
+</svg>

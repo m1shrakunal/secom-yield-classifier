@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 344" width="1200" height="344" role="img" aria-label="Leak-Free ML Pipeline and Serving Architecture">
+  <title>Leak-Free ML Pipeline and Serving Architecture</title>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060c18"/>
+      <stop offset="55%" stop-color="#0b1528"/>
+      <stop offset="100%" stop-color="#0f1b33"/>
+    </linearGradient>
+    <linearGradient id="gCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0891b2"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="gEmerald" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="gAmber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <linearGradient id="gRose" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#fb7185"/>
+    </linearGradient>
+    <linearGradient id="gIndigo" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="gTitle" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="55%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <radialGradient id="glowCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowEmerald" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRose" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="waferGrad" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#164e63" stop-opacity="0.9"/>
+      <stop offset="65%" stop-color="#0f2942" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#091526" stop-opacity="1"/>
+    </radialGradient>
+    <clipPath id="cardClip">
+      <rect x="0.75" y="0.75" width="1198.5" height="342.5" rx="18"/>
+    </clipPath>
+    
+  </defs>
+  <g clip-path="url(#cardClip)">
+    <rect x="0" y="0" width="1200" height="344" fill="url(#bgGrad)"/>
+    
+    <circle cx="150" cy="80" r="220" fill="url(#glowCyan)"/>
+    <circle cx="1050" cy="240" r="220" fill="url(#glowEmerald)"/>
+
+    <text x="40" y="42" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="800" fill="#f8fafc">Leak-Free ML Pipeline &amp; Production Serving Architecture</text>
+    <text x="40" y="62" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#94a3b8">Every transform (imputation, scaling, feature selection, SMOTE) fitted strictly inside StratifiedKFold CV</text>
+
+    <rect x="52" y="73" width="470" height="21" rx="10.5" fill="#16243d"/>
+    <text x="65" y="87" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.0" font-weight="700" letter-spacing="0.8" fill="#67e8f9">PHASE 1  &#xB7;  TRAINING &amp; CV (Capstone2_Semiconductor.ipynb · scikit-learn 1.8.0)</text>
+    <rect x="52" y="100" width="162" height="74" rx="12" fill="#0f1d33" stroke="#818cf8" stroke-opacity="0.72" stroke-width="1.5"/><rect x="66" y="100" width="134" height="3.5" rx="2" fill="#818cf8"/><text x="133.0" y="129" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.2" font-weight="800" fill="#f8fafc">UCI SECOM</text><text x="133.0" y="148" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.0" fill="#cbd5e1">1,567 × 590</text><text x="133.0" y="164" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.0" font-weight="700" fill="#818cf8">6.64% Fail</text><line x1="217" y1="137.0" x2="231" y2="137.0" stroke="#64748b" stroke-width="2"/><polygon points="230,132.0 237,137.0 230,142.0" fill="#94a3b8"/><rect x="239" y="100" width="162" height="74" rx="12" fill="#0f1d33" stroke="#38bdf8" stroke-opacity="0.72" stroke-width="1.5"/><rect x="253" y="100" width="134" height="3.5" rx="2" fill="#38bdf8"/><text x="320.0" y="129" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.2" font-weight="800" fill="#f8fafc">80/20 Split</text><text x="320.0" y="148" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.0" fill="#cbd5e1">Stratified</text><text x="320.0" y="164" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.0" font-weight="700" fill="#38bdf8">1,253 Tr / 314 Te</text><line x1="404" y1="137.0" x2="418" y2="137.0" stroke="#64748b" stroke-width="2"/><polygon points="417,132.0 424,137.0 417,142.0" fill="#94a3b8"/><rect x="426" y="100" width="162" height="74" rx="12" fill="#0f1d33" stroke="#22d3ee" stroke-opacity="0.72" stroke-width="1.5"/><rect x="440" y="100" width="134" height="3.5" rx="2" fill="#22d3ee"/><text x="507.0" y="129" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.2" font-weight="800" fill="#f8fafc">Clean + Impute</text><text x="507.0" y="148" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.0" fill="#cbd5e1">Drop >40%/const</text><text x="507.0" y="164" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.0" font-weight="700" fill="#22d3ee">442 · Median</text><line x1="591" y1="137.0" x2="605" y2="137.0" stroke="#64748b" stroke-width="2"/><polygon points="604,132.0 611,137.0 604,142.0" fill="#94a3b8"/><rect x="613" y="100" width="162" height="74" rx="12" fill="#0f1d33" stroke="#34d399" stroke-opacity="0.72" stroke-width="1.5"/><rect x="627" y="100" width="134" height="3.5" rx="2" fill="#34d399"/><text x="694.0" y="129" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.2" font-weight="800" fill="#f8fafc">Scale + Select</text><text x="694.0" y="148" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.0" fill="#cbd5e1">StandardScaler</text><text x="694.0" y="164" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.0" font-weight="700" fill="#34d399">RF Top-40</text><line x1="778" y1="137.0" x2="792" y2="137.0" stroke="#64748b" stroke-width="2"/><polygon points="791,132.0 798,137.0 791,142.0" fill="#94a3b8"/><rect x="800" y="100" width="162" height="74" rx="12" fill="#0f1d33" stroke="#fbbf24" stroke-opacity="0.72" stroke-width="1.5"/><rect x="814" y="100" width="134" height="3.5" rx="2" fill="#fbbf24"/><text x="881.0" y="129" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.2" font-weight="800" fill="#f8fafc">SMOTE</text><text x="881.0" y="148" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.0" fill="#cbd5e1">Inside CV Only</text><text x="881.0" y="164" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.0" font-weight="700" fill="#fbbf24">No leakage!</text><line x1="965" y1="137.0" x2="979" y2="137.0" stroke="#64748b" stroke-width="2"/><polygon points="978,132.0 985,137.0 978,142.0" fill="#94a3b8"/><rect x="987" y="100" width="162" height="74" rx="12" fill="#0f1d33" stroke="#f43f5e" stroke-opacity="0.72" stroke-width="1.5"/><rect x="1001" y="100" width="134" height="3.5" rx="2" fill="#f43f5e"/><text x="1068.0" y="129" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.2" font-weight="800" fill="#f8fafc">SVM + Export</text><text x="1068.0" y="148" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.0" fill="#cbd5e1">GridSearchCV</text><text x="1068.0" y="164" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.0" font-weight="700" fill="#f43f5e">best_model.pkl</text>
+    
+    <line x1="1068" y1="175" x2="1068" y2="210" stroke="#f43f5e" stroke-width="2" stroke-dasharray="5 4"/>
+    <line x1="1068" y1="210" x2="743" y2="210" stroke="#f43f5e" stroke-width="2" stroke-dasharray="5 4"/>
+    <line x1="743" y1="210" x2="743" y2="241" stroke="#f43f5e" stroke-width="2"/>
+    <polygon points="738,239 743,247 748,239" fill="#f43f5e"/>
+    <rect x="768" y="196" width="286" height="27" rx="13.5" fill="#231222" stroke="#f43f5e" stroke-opacity="0.8" stroke-width="1.2"/>
+    <text x="911" y="213" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.2" font-weight="700" fill="#fda4af">models/best_model.pkl (1.60 MB)</text>
+    
+
+    <rect x="52" y="219" width="388" height="21" rx="10.5" fill="#16243d"/>
+    <text x="65" y="233" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.0" font-weight="700" letter-spacing="0.8" fill="#6ee7b7">PHASE 2  &#xB7;  LIVE WEB APP (Flask + Gunicorn on Render · Python 3.13)</text>
+    <rect x="52" y="248" width="242" height="74" rx="12" fill="#0f1d33" stroke="#38bdf8" stroke-opacity="0.72" stroke-width="1.5"/><rect x="52" y="264" width="4" height="42" rx="2" fill="#38bdf8"/><text x="70" y="275" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.8" font-weight="800" fill="#f8fafc">Chip / CSV Input</text><text x="70" y="294" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" fill="#cbd5e1">Single or batch upload</text><text x="70" y="311" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.9" font-weight="700" fill="#38bdf8">≤5,000 rows · 16 MB</text><line x1="299" y1="285.0" x2="327" y2="285.0" stroke="#64748b" stroke-width="2"/><polygon points="326,280.0 333,285.0 326,290.0" fill="#94a3b8"/><rect x="337" y="248" width="242" height="74" rx="12" fill="#0f1d33" stroke="#22d3ee" stroke-opacity="0.72" stroke-width="1.5"/><rect x="337" y="264" width="4" height="42" rx="2" fill="#22d3ee"/><text x="355" y="275" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.8" font-weight="800" fill="#f8fafc">Flask API</text><text x="355" y="294" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" fill="#cbd5e1">POST /api/predict</text><text x="355" y="311" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.9" font-weight="700" fill="#22d3ee">Threshold −1.0 .. 1.0</text><line x1="584" y1="285.0" x2="612" y2="285.0" stroke="#64748b" stroke-width="2"/><polygon points="611,280.0 618,285.0 611,290.0" fill="#94a3b8"/><rect x="622" y="248" width="242" height="74" rx="12" fill="#0f1d33" stroke="#34d399" stroke-opacity="0.72" stroke-width="1.5"/><rect x="622" y="264" width="4" height="42" rx="2" fill="#34d399"/><text x="640" y="275" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.8" font-weight="800" fill="#f8fafc">best_model.pkl</text><text x="640" y="294" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" fill="#cbd5e1">442-col imblearn pipe</text><text x="640" y="311" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.9" font-weight="700" fill="#34d399">No SMOTE at inference</text><line x1="869" y1="285.0" x2="897" y2="285.0" stroke="#64748b" stroke-width="2"/><polygon points="896,280.0 903,285.0 896,290.0" fill="#94a3b8"/><rect x="907" y="248" width="242" height="74" rx="12" fill="#0f1d33" stroke="#fbbf24" stroke-opacity="0.72" stroke-width="1.5"/><rect x="907" y="264" width="4" height="42" rx="2" fill="#fbbf24"/><text x="925" y="275" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.8" font-weight="800" fill="#f8fafc">Live Screening UI</text><text x="925" y="294" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" fill="#cbd5e1">Pass/Fail + scores</text><text x="925" y="311" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.9" font-weight="700" fill="#fbbf24">Render · pytest verified</text>
+    
+  </g>
+  <rect x="0.75" y="0.75" width="1198.5" height="342.5" rx="18" fill="none" stroke="#223552" stroke-width="1.5"/>
+</svg>

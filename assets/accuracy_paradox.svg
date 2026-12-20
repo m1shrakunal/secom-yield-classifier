@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Accuracy Paradox and Confusion Matrix">
+  <title>Accuracy Paradox and Confusion Matrix</title>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060c18"/>
+      <stop offset="55%" stop-color="#0b1528"/>
+      <stop offset="100%" stop-color="#0f1b33"/>
+    </linearGradient>
+    <linearGradient id="gCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0891b2"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="gEmerald" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="gAmber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <linearGradient id="gRose" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#fb7185"/>
+    </linearGradient>
+    <linearGradient id="gIndigo" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="gTitle" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="55%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <radialGradient id="glowCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowEmerald" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRose" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="waferGrad" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#164e63" stop-opacity="0.9"/>
+      <stop offset="65%" stop-color="#0f2942" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#091526" stop-opacity="1"/>
+    </radialGradient>
+    <clipPath id="cardClip">
+      <rect x="0.75" y="0.75" width="1198.5" height="418.5" rx="18"/>
+    </clipPath>
+    
+  </defs>
+  <g clip-path="url(#cardClip)">
+    <rect x="0" y="0" width="1200" height="420" fill="url(#bgGrad)"/>
+    
+    <circle cx="240" cy="340" r="220" fill="url(#glowCyan)"/>
+    <circle cx="1010" cy="120" r="220" fill="url(#glowRose)"/>
+
+    <!-- Header -->
+    <text x="40" y="42" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="800" fill="#f8fafc">The Accuracy Paradox &amp; Exact Confusion Matrix</text>
+    <text x="40" y="62" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#94a3b8">Why 77.4% accuracy (catching 11/21 fails) beats 93.3% accuracy (catching 0/21 fails) on 314 held-out chips</text>
+
+    <!-- Left Card -->
+    <rect x="34" y="80" width="600" height="292" rx="14" fill="#0c172a" fill-opacity="0.78" stroke="#223552" stroke-width="1.2"/>
+    <text x="52" y="103" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="700" letter-spacing="0.9" fill="#cbd5e1">TEST ACCURACY vs. DEFECT RECALL (n = 314, 21 FAILS)</text>
+    <!-- Legend (own clean sub-row) -->
+    <rect x="52" y="112" width="12" height="8" rx="3" fill="#64748b"/>
+    <text x="69" y="120" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.0" fill="#94a3b8">Test Accuracy</text>
+    <rect x="158" y="112" width="12" height="8" rx="3" fill="#fb7185"/>
+    <text x="175" y="120" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.0" fill="#fda4af">Fail Recall (poor)</text>
+    <rect x="282" y="112" width="12" height="8" rx="3" fill="#34d399"/>
+    <text x="299" y="120" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.0" fill="#6ee7b7">Fail Recall (SVM-D ★)</text>
+    <line x1="208" y1="126" x2="208" y2="352" stroke="#1b2a44" stroke-width="1" stroke-dasharray="3 3"/><text x="208" y="366" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.5" fill="#64748b">0%</text><line x1="285" y1="126" x2="285" y2="352" stroke="#1b2a44" stroke-width="1" stroke-dasharray="3 3"/><text x="285" y="366" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.5" fill="#64748b">25%</text><line x1="363" y1="126" x2="363" y2="352" stroke="#1b2a44" stroke-width="1" stroke-dasharray="3 3"/><text x="363" y="366" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.5" fill="#64748b">50%</text><line x1="440" y1="126" x2="440" y2="352" stroke="#1b2a44" stroke-width="1" stroke-dasharray="3 3"/><text x="440" y="366" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.5" fill="#64748b">75%</text><line x1="518" y1="126" x2="518" y2="352" stroke="#1b2a44" stroke-width="1" stroke-dasharray="3 3"/><text x="518" y="366" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.5" fill="#64748b">100%</text>
+    <text x="198" y="155" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.8" font-weight="600" fill="#e2e8f0">Always-Pass Baseline</text><rect x="208" y="138" width="310" height="12" rx="6" fill="#162238"/><rect x="208" y="138" width="289" height="12" rx="6" fill="#64748b" opacity="0.75"/><text x="505" y="148" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.2" font-weight="700" fill="#cbd5e1">93.3%</text><rect x="208" y="153" width="310" height="12" rx="6" fill="#162238"/><rect x="208" y="153" width="4" height="12" rx="2" fill="#f43f5e"/><text x="220" y="163" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.2" font-weight="700" fill="#fb7185">0.0% (0/21 caught)</text><text x="198" y="199" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.8" font-weight="600" fill="#e2e8f0">SVM (D) No-SMOTE</text><rect x="208" y="182" width="310" height="12" rx="6" fill="#162238"/><rect x="208" y="182" width="289" height="12" rx="6" fill="#64748b" opacity="0.75"/><text x="505" y="192" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.2" font-weight="700" fill="#cbd5e1">93.3%</text><rect x="208" y="197" width="310" height="12" rx="6" fill="#162238"/><rect x="208" y="197" width="4" height="12" rx="2" fill="#f43f5e"/><text x="220" y="207" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.2" font-weight="700" fill="#fb7185">0.0% (0/21 caught)</text><text x="198" y="243" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.8" font-weight="600" fill="#e2e8f0">XGBoost (A: 442)</text><rect x="208" y="226" width="310" height="12" rx="6" fill="#162238"/><rect x="208" y="226" width="283" height="12" rx="6" fill="#64748b" opacity="0.75"/><text x="499" y="236" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.2" font-weight="700" fill="#cbd5e1">91.4%</text><rect x="208" y="241" width="310" height="12" rx="6" fill="#162238"/><rect x="208" y="241" width="14" height="12" rx="6" fill="url(#gRose)"/><text x="230" y="251" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.2" font-weight="700" fill="#fb7185">4.8% (1/21 caught)</text><text x="198" y="287" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.8" font-weight="600" fill="#e2e8f0">Random Forest (D: 40)</text><rect x="208" y="270" width="310" height="12" rx="6" fill="#162238"/><rect x="208" y="270" width="286" height="12" rx="6" fill="#64748b" opacity="0.75"/><text x="502" y="280" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.2" font-weight="700" fill="#cbd5e1">92.4%</text><rect x="208" y="285" width="310" height="12" rx="6" fill="#162238"/><rect x="208" y="285" width="29" height="12" rx="6" fill="url(#gRose)"/><text x="245" y="295" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.2" font-weight="700" fill="#fb7185">9.5% (2/21 caught)</text><rect x="46" y="307" width="576" height="40" rx="9" fill="#0c2838" stroke="#22d3ee" stroke-opacity="0.7" stroke-width="1.2"/><text x="198" y="331" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.8" font-weight="800" fill="#22d3ee">SVM (D: RF Top-40) ★</text><rect x="208" y="314" width="310" height="12" rx="6" fill="#162238"/><rect x="208" y="314" width="239" height="12" rx="6" fill="#38bdf8" opacity="0.95"/><text x="455" y="324" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.2" font-weight="700" fill="#cbd5e1">77.4%</text><rect x="208" y="329" width="310" height="12" rx="6" fill="#162238"/><rect x="208" y="329" width="162" height="12" rx="6" fill="url(#gEmerald)"/><text x="378" y="339" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.2" font-weight="700" fill="#34d399">52.4% (11/21 caught)</text>
+
+    <!-- Right Card -->
+    <rect x="654" y="80" width="512" height="292" rx="14" fill="#0c172a" fill-opacity="0.78" stroke="#223552" stroke-width="1.2"/>
+    <text x="672" y="103" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="700" letter-spacing="0.9" fill="#cbd5e1">CONFUSION MATRIX  &#xB7;  SVM (D: RF TOP-40)</text>
+    <text x="672" y="119" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.2" fill="#64748b">Precision = 11 / 72 = 15.3%  &#xB7;  F1 = 0.2366  &#xB7;  BER = 34.2%</text>
+    
+    <text x="850.0" y="140" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#94a3b8">PREDICTED PASS</text>
+    <text x="1046.0" y="140" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#94a3b8">PREDICTED FAIL</text>
+    <text x="746" y="196.0" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#94a3b8">ACTUAL</text>
+    <text x="746" y="211.0" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#34d399">PASS (293)</text>
+    <text x="746" y="304.0" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#94a3b8">ACTUAL</text>
+    <text x="746" y="319.0" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#fb7185">FAIL (21)</text>
+
+    <!-- TN -->
+    <rect x="758" y="152" width="184" height="96" rx="12" fill="#0b2c2a" stroke="#10b981" stroke-opacity="0.7" stroke-width="1.4"/>
+    <text x="850.0" y="188" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="800" fill="#34d399">232</text>
+    <text x="850.0" y="209" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="700" fill="#a7f3d0">TRUE PASS (TN)</text>
+    <text x="850.0" y="226" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.2" fill="#6ee7b7">79.2% Specificity</text>
+
+    <!-- FP -->
+    <rect x="954" y="152" width="184" height="96" rx="12" fill="#2c220a" stroke="#f59e0b" stroke-opacity="0.75" stroke-width="1.4"/>
+    <text x="1046.0" y="188" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="800" fill="#fbbf24">61</text>
+    <text x="1046.0" y="209" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="700" fill="#fde68a">FALSE ALARM (FP)</text>
+    <text x="1046.0" y="226" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.2" fill="#fcd34d">20.8% Costly Review</text>
+
+    <!-- FN -->
+    <rect x="758" y="260" width="184" height="96" rx="12" fill="#2d111c" stroke="#f43f5e" stroke-opacity="0.75" stroke-width="1.4"/>
+    <text x="850.0" y="296" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="800" fill="#fb7185">10</text>
+    <text x="850.0" y="317" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="700" fill="#fecdd3">MISSED FAIL (FN)</text>
+    <text x="850.0" y="334" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.2" fill="#fda4af">47.6% Escaped Defects</text>
+
+    <!-- TP -->
+    <rect x="954" y="260" width="184" height="96" rx="12" fill="#0b283b" stroke="#22d3ee" stroke-opacity="0.85" stroke-width="1.6"/>
+    <text x="1046.0" y="296" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="800" fill="#22d3ee">11</text>
+    <text x="1046.0" y="317" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="700" fill="#cffafe">CAUGHT FAIL (TP)</text>
+    <text x="1046.0" y="334" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.2" fill="#67e8f9">52.4% Recall (11× XGB)</text>
+    
+
+    <!-- Bottom insight bar -->
+    <rect x="34" y="381" width="1132" height="29" rx="9" fill="#102038" stroke="#223552" stroke-width="1"/>
+    <rect x="34" y="387" width="4" height="17" rx="2" fill="#22d3ee"/>
+    <text x="50" y="400" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="700" fill="#e2e8f0">Practical Screening Value:</text>
+    <text x="206" y="400" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" fill="#cbd5e1">Flagging 72 / 314 wafers (22.9%) catches 11 / 21 real fails (52.4%) &#x2192;</text>
+    <text x="602" y="400" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="11.2" font-weight="700" fill="#34d399">2.28&#xD7; lift vs random</text>
+    <text x="774" y="400" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.8" fill="#fbbf24">Tradeoff: 61 false alarms &amp; 10 missed fails remain.</text>
+    
+  </g>
+  <rect x="0.75" y="0.75" width="1198.5" height="418.5" rx="18" fill="none" stroke="#223552" stroke-width="1.5"/>
+</svg>
